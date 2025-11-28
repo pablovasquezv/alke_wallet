@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Enviar dinero - Alke Wallet</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.png">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Barra de navegación aaa-->
+  <div id="navbar-placeholder"></div>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    <div class="container mt-5" style="max-width: 600px;">
+      <div class="card p-4 shadow-sm">
+        <h2 class="text-center mb-4"><i class="fas fa-paper-plane"></i> Enviar dinero</h2>
+
+        <!-- Mostrar saldo disponible -->
+        <div class="alert alert-info text-center" role="status" aria-live="polite">
+          <strong>Saldo disponible:</strong> <span id="saldoDisponible">$0</span>
+        </div>
+
+        <!-- Botón para mostrar formulario -->
+        <button id="btnMostrarFormulario" onclick="mostrarFormularioContacto()" class="btn btn-info mb-3"
+          aria-expanded="false" aria-controls="formContacto">
+          <i class="fas fa-user-plus"></i> Agregar nuevo contacto
+        </button>
+
+        <!-- Formulario emergente -->
+        <div id="formContacto" style="display:none;" class="border p-3 mb-3 rounded bg-light" aria-hidden="true">
+          <h5><i class="fas fa-address-card"></i> Nuevo contacto</h5>
+          <input type="text" id="nombreContacto" class="form-control mb-2" placeholder="Nombre y apellido" required
+            aria-label="Nombre y apellido">
+          <input type="text" id="cbu" class="form-control mb-2" placeholder="RUT" required aria-label="RUT">
+          <input type="text" id="alias" class="form-control mb-2" placeholder="Alias" required aria-label="Alias">
+          <input type="text" id="banco" class="form-control mb-2" placeholder="Banco" required aria-label="Banco">
+          <button onclick="guardarContacto()" class="btn btn-success w-100 mb-2">
+            <i class="fas fa-save"></i> Guardar contacto
+          </button>
+          <button onclick="$('#formContacto').slideUp(); $('#btnMostrarFormulario').attr('aria-expanded', 'false');"
+            class="btn btn-secondary w-100">
+            <i class="fas fa-times"></i> Cancelar
+          </button>
+        </div>
+
+        <!-- Búsqueda y selección -->
+        <label for="busquedaContacto" class="fw-semibold mb-1">
+          <i class="fas fa-search"></i> Buscar contacto:
+        </label>
+        <input type="text" id="busquedaContacto" class="form-control mb-3" placeholder="Buscar por nombre o alias"
+          aria-label="Buscar contacto">
+
+        <label for="listaContactos" class="fw-semibold mb-1">
+          <i class="fas fa-user"></i> Seleccionar destinatario:
+        </label>
+        <select id="listaContactos" class="form-select form-select-lg mb-3" size="3" aria-label="Lista de contactos">
+          <option value="">-- Selecciona un contacto --</option>
+        </select>
+
+        <!-- Información del contacto seleccionado -->
+        <div id="infoContacto" style="display:none;" class="alert alert-secondary mb-3" role="region" aria-live="polite"
+          aria-atomic="true">
+          <h6><i class="fas fa-info-circle"></i> Datos del destinatario:</h6>
+          <p class="mb-1"><strong>Nombre:</strong> <span id="contactoNombre"></span></p>
+          <p class="mb-1"><strong>RUT:</strong> <span id="contactoCbu"></span></p>
+          <p class="mb-1"><strong>Banco:</strong> <span id="contactoBanco"></span></p>
+        </div>
+
+        <!-- Envío de dinero -->
+        <label for="montoEnvio" class="fw-semibold mb-1">
+          <i class="fas fa-dollar-sign"></i> Monto a enviar:
+        </label>
+        <input type="number" id="montoEnvio" class="form-control mb-3" placeholder="Ingresa el monto" min="1"
+          step="0.01" aria-describedby="montoEnvioHelp" required>
+        <small id="montoEnvioHelp" class="form-text text-muted mb-3">Ingresa un monto válido mayor o igual a 1.</small>
+
+        <button id="btnEnviarDinero" onclick="enviarDinero()" class="btn btn-success btn-lg w-100">
+          <i class="fas fa-paper-plane"></i> Enviar dinero
+        </button>
+
+        <!-- Contenedor de alertas -->
+        <div id="alert-container" class="mt-3" role="alert" aria-live="assertive"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <div id="footer-placeholder"></div>
+  <!-- Scripts Bootstrap -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+  <script src="./js/script.js"></script>
+  <script src="./js/sendmoney.js"></script>
+  <script src="./js/navbar.js"></script>
+  <script src="./js/footer.js"></script>
+</body>
+
+</html>

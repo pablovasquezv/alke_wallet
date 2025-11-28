@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar sesión - Alke Wallet</title>
+  <link rel="icon" type="image/x-icon" href="./favicon.png">
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+  <link rel="stylesheet" href="./css/styles.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+  <!-- Barra de navegación -->
+  <nav class="navbar navbar-expand-lg navbar-light shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><i class="fas fa-credit-card"></i> Alke Wallet</a>
+    </div>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    <div class="container bg-light text-dark rounded shadow p-4 mt-5" style="max-width: 400px;">
+      <h2 class="text-center mb-4"><i class="fas fa-user-lock"></i> Iniciar sesión</h2>
+      <form id="loginForm" autocomplete="on" novalidate>
+        <div id="alert-container" role="alert" aria-live="polite"></div>
+        <label for="email" class="form-label">Usuario</label>
+        <input type="email" id="email" name="email" class="form-control mb-3" placeholder="Correo electrónico" required
+          autocomplete="username" aria-describedby="emailHelp">
+        <label for="password" class="form-label">Contraseña</label>
+        <div class="input-group mb-3">
+          <input type="password" id="password" name="password" class="form-control" placeholder="Contraseña" required
+            autocomplete="current-password" aria-describedby="togglePasswordHelp">
+          <button type="button" id="togglePassword" class="btn btn-outline-secondary" aria-pressed="false"
+            aria-label="Mostrar contraseña">Mostrar</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block btn-animated w-100">Acceder</button>
+        <small class="text-muted d-block text-center mt-3">Usuario: <a href="mailto:admin@gmail.com">alkewallet@gmail.com</a>
+          | Contraseña: alkewallet123</small>
+      </form>
+    </div>
+  </div>
+
+  <!-- Pie de página -->
+  <div id="footer-placeholder"></div>
+  <!-- Scripts Bootstrap -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+  <script src="./js/login.js"></script>
+  <script src="./js/footer.js"></script>
+
+</body>
+
+</html>
